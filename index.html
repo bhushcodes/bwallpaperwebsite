@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>bwallpaper — Minimal Focus Wallpaper &amp; Desktop Widgets for macOS</title>
+  <style>
+    :root {
+      --bg: #0a0b0d;
+      --surface: #121317;
+      --surface-2: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f4f4f6;
+      --muted: rgba(244, 244, 246, 0.58);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    #demo, #features, #widgets, #install, #screenshots {
+      scroll-margin-top: 84px;
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .section-highlight {
+      filter: brightness(1.12);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Interactive Small Multi-Logo Flow Background */
+    .bg-logos {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-logo {
+      position: absolute;
+      color: #ffffff;
+      opacity: 0.085;
+      will-change: transform, opacity;
+      transition: opacity 0.25s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-logo { display: none; }
+    }
+
+    .nav, main, .footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 11, 13, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      transition: opacity 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover { opacity: 0.88; }
+
+    .btn-sm {
+      padding: 7px 14px;
+      font-size: 12px;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #0a0b0d;
+      border-color: #ffffff;
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 76px 24px 44px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      max-width: 740px;
+      margin: 0 auto 16px;
+    }
+
+    .hero-sub {
+      max-width: 580px;
+      margin: 0 auto 28px;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Interactive Demo */
+    .demo-section {
+      padding-top: 16px;
+      padding-bottom: 64px;
+    }
+
+    .demo-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .pill-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: #ffffff;
+      color: #0a0b0d;
+      border-color: #ffffff;
+      font-weight: 600;
+    }
+
+    .slider-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .slider-control input {
+      width: 84px;
+      accent-color: #ffffff;
+    }
+
+    .desktop-stage {
+      position: relative;
+      height: 460px;
+      border: 1px solid var(--border);
+      border-radius: 0 0 var(--radius) var(--radius);
+      overflow: hidden;
+      user-select: none;
+      transition: filter 0.12s linear;
+    }
+
+    .wp-obsidian { background: radial-gradient(circle at 30% 25%, #20232a 0%, #0a0b0e 70%); }
+    .wp-slate { background: linear-gradient(180deg, #252830 0%, #101216 100%); }
+    .wp-grid {
+      background-color: #111215;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .wp-charcoal { background: radial-gradient(circle at 50% 45%, #262626 0%, #121212 80%); }
+
+    .desktop-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.2);
+      pointer-events: none;
+    }
+
+    .stage-hint {
+      position: absolute;
+      bottom: 12px;
+      right: 16px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.42);
+      pointer-events: none;
+    }
+
+    /* Floating Widgets */
+    .widget {
+      position: absolute;
+      background: rgba(12, 13, 16, 0.78);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .widget-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px 5px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      color: rgba(255, 255, 255, 0.52);
+      cursor: grab;
+    }
+
+    .widget-bar:active { cursor: grabbing; }
+
+    .widget-body { padding: 6px 12px 12px; }
+
+    .widget-body.center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .clock-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 34px;
+      font-weight: 300;
+      line-height: 1.05;
+    }
+
+    .clock-date {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .pomo-pills {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+
+    .pomo-pill {
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .pomo-pill.active {
+      background: #ffffff;
+      color: #0a0b0d;
+      font-weight: 600;
+    }
+
+    .pomo-ring-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0 8px;
+    }
+
+    .pomo-digits {
+      position: absolute;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 19px;
+      font-weight: 300;
+    }
+
+    .pomo-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pomo-count {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .w-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-radius: 7px;
+      width: 28px;
+      height: 24px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .w-btn-primary {
+      background: #ffffff;
+      color: #0a0b0d;
+      font-weight: 600;
+    }
+
+    .pill-btn {
+      width: auto;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .todo-input-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .todo-input-row input,
+    .intention-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      color: #ffffff;
+      font-size: 12px;
+      padding: 5px 8px;
+      outline: none;
+    }
+
+    .intention-input {
+      text-align: center;
+      background: transparent;
+      border-color: transparent;
+      font-weight: 500;
+    }
+
+    .intention-input:focus {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .todo-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .todo-item label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+
+    .todo-item.done span {
+      text-decoration: line-through;
+      opacity: 0.45;
+    }
+
+    .todo-del {
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+      font-size: 11px;
+    }
+
+    .breath-circle-wrap {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0 10px;
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 50%;
+    }
+
+    .breath-circle {
+      position: absolute;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      transition: transform 0.25s linear;
+    }
+
+    .breath-label {
+      position: relative;
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .usage-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      margin-top: 6px;
+    }
+
+    .usage-bar {
+      height: 3px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      margin-top: 3px;
+      overflow: hidden;
+    }
+
+    .usage-bar div {
+      height: 100%;
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Sections */
+    .section { padding: 56px 24px; }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 24px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .card h3 { font-size: 15px; margin: 0 0 8px; }
+    .card p { font-size: 13px; color: var(--muted); margin: 0; }
+
+    .mini-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .mini-card strong { font-size: 13px; }
+    .mini-card span { font-size: 12px; color: var(--muted); }
+
+    .install-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 56px;
+    }
+
+    .install-box h2 { margin: 0 0 6px; font-size: 20px; }
+    .install-box p { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+
+    .code-block {
+      margin: 0;
+      padding: 12px 14px;
+      background: #0a0b0d;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: #e4e4e7;
+    }
+
+    .install-cta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .meta { font-size: 11px; color: var(--muted); }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+      opacity: 0.78;
+      transition: opacity 0.15s ease;
+    }
+
+    .footer-links a:hover { opacity: 1; }
+
+    .social-icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 2fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .shot-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #0a0b0d;
+    }
+
+    .shot-card.portrait img {
+      max-height: 520px;
+      width: auto;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    .shot-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .shot-caption strong {
+      color: var(--text);
+    }
+
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .desktop-stage { height: 540px; }
+      .install-cta { align-items: flex-start; }
+      .showcase-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-logos" id="bg-logos" aria-hidden="true"></div>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+            <rect x="2" y="2" width="28" height="28" rx="7" fill="#121316" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+            <circle cx="16" cy="16" r="6.5" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
+            <path d="M16 9.5 A6.5 6.5 0 1 1 9.5 16" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="1.8" fill="#ffffff"/>
+          </svg>
+        </span>
+        <span class="brand-name">bwallpaper</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#demo">Live Demo</a>
+        <a href="#features">Features</a>
+        <a href="#widgets">Widgets</a>
+        <a href="#install">Install</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://onlychai.neocities.org/support?name=Bhushan%20Pawar&upi=7219678798%40yespop" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" style="gap:6px;">
+          <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+            <line x1="6" y1="2" x2="6" y2="4"/>
+            <line x1="10" y1="2" x2="10" y2="4"/>
+            <line x1="14" y1="2" x2="14" y2="4"/>
+          </svg>
+          <span>OnlyChai</span>
+        </a>
+        <a href="downloads/bwallpaper-android.apk" class="btn btn-ghost btn-sm" download>Android .apk</a>
+        <a href="downloads/bwallpaper-macos.dmg" class="btn btn-primary btn-sm" download>macOS .dmg</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="badge">macOS 14+ · Native Swift &amp; AppKit · Zero Bloat</div>
+      <h1>Your Mac desktop, turned into a calm focus workspace.</h1>
+      <p class="hero-sub">
+        4K static &amp; hardware-decoded live wallpapers paired with 9 lightweight,
+        draggable desktop widgets and event-driven app usage tracking.
+      </p>
+      <div class="hero-actions">
+        <a href="downloads/bwallpaper-macos.dmg" class="btn btn-primary" download>Download for macOS (.dmg)</a>
+        <a href="downloads/bwallpaper-android.apk" class="btn btn-ghost" download>Download for Android (.apk)</a>
+        <a href="#demo" class="btn btn-ghost">Try Interactive Demo</a>
+      </div>
+    </section>
+
+    <section id="demo" class="demo-section container">
+      <div class="demo-toolbar">
+        <div class="toolbar-group">
+          <span class="toolbar-label">Wallpaper</span>
+          <div class="pill-group" id="wallpaper-pills">
+            <button class="pill active" data-wp="obsidian">Obsidian Dusk</button>
+            <button class="pill" data-wp="slate">Slate Horizon</button>
+            <button class="pill" data-wp="grid">Minimal Grid</button>
+            <button class="pill" data-wp="charcoal">Soft Charcoal</button>
+          </div>
+        </div>
+        <div class="toolbar-group sliders">
+          <label class="slider-control">
+            <span>Brightness</span>
+            <input type="range" id="brightness-slider" min="30" max="100" value="100" />
+          </label>
+          <label class="slider-control">
+            <span>Overlay</span>
+            <input type="range" id="overlay-slider" min="0" max="75" value="20" />
+          </label>
+        </div>
+      </div>
+
+      <div class="desktop-stage wp-obsidian" id="desktop-stage">
+        <div class="desktop-overlay" id="desktop-overlay"></div>
+
+        <div class="widget" id="w-clock" style="left: 28px; top: 28px; width: 210px;">
+          <div class="widget-bar"><span>≡</span> CLOCK</div>
+          <div class="widget-body center">
+            <div class="clock-time" id="demo-clock-time">13:30</div>
+            <div class="clock-date" id="demo-clock-date">Tue, Dec 30</div>
+          </div>
+        </div>
+
+        <div class="widget" id="w-pomodoro" style="left: 28px; top: 150px; width: 245px;">
+          <div class="widget-bar"><span>≡</span> <span id="pomo-phase-title">FOCUS</span></div>
+          <div class="widget-body center">
+            <div class="pomo-pills">
+              <button class="pomo-pill active" data-phase="focus">Focus</button>
+              <button class="pomo-pill" data-phase="short">Short</button>
+              <button class="pomo-pill" data-phase="long">Long</button>
+            </div>
+            <div class="pomo-ring-wrap">
+              <svg class="pomo-ring" viewBox="0 0 88 88" width="84" height="84">
+                <circle cx="44" cy="44" r="38" stroke="rgba(255,255,255,0.12)" stroke-width="3" fill="none"/>
+                <circle id="pomo-arc" cx="44" cy="44" r="38" stroke="#ffffff" stroke-width="3" fill="none"
+                        stroke-linecap="round" stroke-dasharray="238.76" stroke-dashoffset="0"
+                        transform="rotate(-90 44 44)"/>
+              </svg>
+              <span class="pomo-digits" id="pomo-digits">25:00</span>
+            </div>
+            <div class="pomo-controls">
+              <button class="w-btn w-btn-primary" id="pomo-toggle">▶</button>
+              <button class="w-btn" id="pomo-reset">↺</button>
+              <span class="pomo-count" id="pomo-count">0/4</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="widget" id="w-todo" style="left: 295px; top: 120px; width: 260px;">
+          <div class="widget-bar"><span>≡</span> TASKS · <span id="todo-pending">2</span> PENDING</div>
+          <div class="widget-body">
+            <form class="todo-input-row" id="todo-form">
+              <input type="text" id="todo-input" placeholder="Add task..." />
+              <button type="submit" class="w-btn w-btn-primary">+</button>
+            </form>
+            <ul class="todo-list" id="todo-list"></ul>
+          </div>
+        </div>
+
+        <div class="widget" id="w-intention" style="left: 295px; top: 28px; width: 260px;">
+          <div class="widget-bar"><span>≡</span> FOCUS INTENTION</div>
+          <div class="widget-body center">
+            <input type="text" class="intention-input" value="Ship minimal focus environment" aria-label="Focus intention" />
+          </div>
+        </div>
+
+        <div class="widget" id="w-breathing" style="left: 580px; top: 28px; width: 205px;">
+          <div class="widget-bar"><span>≡</span> BREATHING PACER</div>
+          <div class="widget-body center">
+            <div class="breath-circle-wrap">
+              <div class="breath-circle" id="breath-circle"></div>
+              <span class="breath-label" id="breath-label">4·4·4·4</span>
+            </div>
+            <button class="w-btn w-btn-primary pill-btn" id="breath-toggle">Start Break</button>
+          </div>
+        </div>
+
+        <div class="widget" id="w-usage" style="left: 580px; top: 225px; width: 205px;">
+          <div class="widget-bar"><span>≡</span> APP USAGE</div>
+          <div class="widget-body">
+            <div class="usage-row"><span>Xcode</span><span>1h 42m</span></div>
+            <div class="usage-bar"><div style="width: 78%"></div></div>
+            <div class="usage-row"><span>Terminal</span><span>46m</span></div>
+            <div class="usage-bar"><div style="width: 42%"></div></div>
+            <div class="usage-row"><span>Safari</span><span>19m</span></div>
+            <div class="usage-bar"><div style="width: 18%"></div></div>
+          </div>
+        </div>
+
+        <div class="stage-hint">Drag any widget by its top bar · All controls are live</div>
+      </div>
+    </section>
+
+    <section id="screenshots" class="section container">
+      <h2 class="section-title">On macOS &amp; Android</h2>
+      <div class="showcase-grid">
+        <figure class="shot-card" style="margin:0;">
+          <img src="assets/macos-desktop.jpg" alt="bwallpaper running on macOS desktop with floating widgets" loading="lazy" />
+          <figcaption class="shot-caption">
+            <strong>macOS Desktop</strong>
+            <span>Floating Clock, Pomodoro, App Usage, To-Do, Intention &amp; Scratchpad</span>
+          </figcaption>
+        </figure>
+        <figure class="shot-card portrait" style="margin:0;">
+          <img src="assets/android-homescreen.jpg" alt="bwallpaper Material You home screen widgets on Android" loading="lazy" />
+          <figcaption class="shot-caption">
+            <strong>Android Home Screen</strong>
+            <span>Material You interactive widgets</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="features" class="section container">
+      <h2 class="section-title">Built for zero distraction &amp; low overhead</h2>
+      <div class="grid-4">
+        <article class="card">
+          <h3>4K &amp; Live Wallpapers</h3>
+          <p>Static JPG, PNG, HEIC, WebP and hardware-decoded MP4/MOV loops. Automatically pauses when occluded, asleep, or in Low Power Mode.</p>
+        </article>
+        <article class="card">
+          <h3>120Hz Smooth Widgets</h3>
+          <p>Native AppKit mouse tracking moves floating panels without SwiftUI layout jitter. Positions persist across restarts and monitor changes.</p>
+        </article>
+        <article class="card">
+          <h3>Pomodoro with Sounds</h3>
+          <p>Timestamp-accurate countdowns that survive sleep/wake, paired with subtle native macOS sound cues and inline duration controls.</p>
+        </article>
+        <article class="card">
+          <h3>Event-Driven App Usage</h3>
+          <p>Tracks foreground app time via <code>NSWorkspace</code> activation notifications—zero background polling.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="widgets" class="section container">
+      <h2 class="section-title">9 Modular Desktop Widgets</h2>
+      <div class="grid-3">
+        <div class="mini-card"><strong>Digital Clock</strong><span>Responsive monochrome time &amp; date</span></div>
+        <div class="mini-card"><strong>Pomodoro Timer</strong><span>Phase pills, ring, &amp; native sounds</span></div>
+        <div class="mini-card"><strong>To-Do List</strong><span>Quick entry, inline edit, &amp; persistence</span></div>
+        <div class="mini-card"><strong>App Usage</strong><span>Top foreground apps &amp; daily total</span></div>
+        <div class="mini-card"><strong>Focus Intention</strong><span>Single-line priority banner</span></div>
+        <div class="mini-card"><strong>Quick Scratchpad</strong><span>Auto-saved plain-text notes</span></div>
+        <div class="mini-card"><strong>Deadline Countdown</strong><span>Days &amp; hours to your milestone</span></div>
+        <div class="mini-card"><strong>Breathing Pacer</strong><span>On-demand 4·4·4·4 box breathing</span></div>
+        <div class="mini-card"><strong>Battery &amp; Power</strong><span>Native IOKit charge &amp; Low Power</span></div>
+      </div>
+    </section>
+
+    <section id="install" class="section container">
+      <h2 class="section-title">Downloads &amp; Setup</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>macOS 14+</h3>
+          <p style="margin-bottom:14px;">Ready-to-install release disk image (<code>.dmg</code>) with app icon, 9 widgets, and live wallpapers.</p>
+          <a href="downloads/bwallpaper-macos.dmg" class="btn btn-primary btn-sm" download>Download .dmg (1.3 MB)</a>
+        </div>
+        <div class="card">
+          <h3>Android (API 26+)</h3>
+          <p style="margin-bottom:14px;">Ready-to-install Android package (<code>.apk</code>) with <code>WallpaperService</code> and <code>UsageStatsManager</code>.</p>
+          <a href="downloads/bwallpaper-android.apk" class="btn btn-primary btn-sm" download>Download .apk (8.3 MB)</a>
+        </div>
+        <div class="card">
+          <h3>Build macOS from Source</h3>
+          <pre class="code-block">swift test --disable-sandbox
+./scripts/build_app.sh</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>bwallpaper by Bhushan Pawar</span>
+    <div class="footer-links">
+      <a href="https://instagram.com/bhushverse" target="_blank" rel="noopener noreferrer">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+        </svg>
+        <span>@bhushverse</span>
+      </a>
+      <a href="https://github.com/bhushcodes" target="_blank" rel="noopener noreferrer">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+        </svg>
+        <span>@bhushcodes</span>
+      </a>
+      <a href="https://onlychai.neocities.org/support?name=Bhushan%20Pawar&upi=7219678798%40yespop" target="_blank" rel="noopener noreferrer">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+          <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+          <line x1="6" y1="2" x2="6" y2="4"/>
+          <line x1="10" y1="2" x2="10" y2="4"/>
+          <line x1="14" y1="2" x2="14" y2="4"/>
+        </svg>
+        <span>OnlyChai</span>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      // Smooth-center anchor navigation for Live Demo, Features, Widgets, Install
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const href = link.getAttribute("href");
+          if (!href || href === "#") return;
+          const target = document.querySelector(href);
+          if (!target) return;
+          e.preventDefault();
+          const fitsCenter = target.getBoundingClientRect().height < window.innerHeight * 0.85;
+          target.scrollIntoView({
+            behavior: "smooth",
+            block: fitsCenter ? "center" : "start"
+          });
+          target.classList.add("section-highlight");
+          setTimeout(() => target.classList.remove("section-highlight"), 900);
+        });
+      });
+
+      // Interactive small multi-logo cursor flow background
+      const bgContainer = document.getElementById("bg-logos");
+      if (bgContainer && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const appleSvg = '<svg viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>';
+        const androidSvg = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8C2.67 8 2 8.67 2 9.5v7c0 .83.67 1.5 1.5 1.5S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zm-4.97-5.84l1.3-1.3c.2-.2.2-.51 0-.71-.2-.2-.51-.2-.71 0l-1.48 1.48A5.84 5.84 0 0 0 12 1c-.96 0-1.86.23-2.66.63L7.85.15c-.2-.2-.51-.2-.71 0-.2.2-.2.51 0 .71l1.31 1.31A5.983 5.983 0 0 0 6 7h12c0-2.12-1.12-3.98-2.47-4.84zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/></svg>';
+        const finderSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 3c-1.5 4.5-1.5 8.5 0 10.5v7.5"/><line x1="8" y1="8.5" x2="8" y2="10"/><line x1="16" y1="8.5" x2="16" y2="10"/><path d="M7.5 15.5c1.5 1.5 7.5 1.5 9 0"/></svg>';
+        const svgs = [appleSvg, androidSvg, finderSvg, androidSvg];
+
+        const nodes = [];
+        const count = 18;
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement("div");
+          el.className = "bg-logo";
+          const size = 26 + ((i * 7) % 20);
+          el.style.width = `${size}px`;
+          el.style.height = `${size}px`;
+          const baseX = ((i * 19 + 7) % 92) + 4; // %
+          const baseY = ((i * 23 + 11) % 88) + 6; // %
+          el.style.left = `${baseX}%`;
+          el.style.top = `${baseY}%`;
+          el.innerHTML = svgs[i % svgs.length];
+          bgContainer.appendChild(el);
+          nodes.push({
+            el,
+            ox: 0,
+            oy: 0,
+            vx: 0,
+            vy: 0,
+            phase: i * 0.85,
+            speed: 0.4 + (i % 4) * 0.15,
+            depth: 0.6 + (i % 5) * 0.22
+          });
+        }
+
+        let mouseX = -9999;
+        let mouseY = -9999;
+        let flowVX = 0;
+        let flowVY = 0;
+        let lastMX = null;
+        let lastMY = null;
+
+        window.addEventListener("pointermove", (e) => {
+          if (lastMX !== null) {
+            flowVX = Math.max(-28, Math.min(28, e.clientX - lastMX));
+            flowVY = Math.max(-28, Math.min(28, e.clientY - lastMY));
+          }
+          lastMX = e.clientX;
+          lastMY = e.clientY;
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+        }, { passive: true });
+
+        const tick = (now) => {
+          const t = now * 0.001;
+          flowVX *= 0.92;
+          flowVY *= 0.92;
+
+          for (const n of nodes) {
+            const rect = n.el.getBoundingClientRect();
+            const cx = rect.left + rect.width * 0.5;
+            const cy = rect.top + rect.height * 0.5;
+            const dx = cx - mouseX;
+            const dy = cy - mouseY;
+            const dist = Math.hypot(dx, dy);
+            const radius = 230;
+
+            if (dist < radius && dist > 1) {
+              const force = (1 - dist / radius);
+              n.vx += (dx / dist) * force * 2.1 * n.depth + flowVX * force * 0.18;
+              n.vy += (dy / dist) * force * 2.1 * n.depth + flowVY * force * 0.18;
+              n.el.style.opacity = String(0.08 + force * 0.16);
+            } else {
+              n.el.style.opacity = "0.08";
+            }
+
+            // Spring back toward ambient drift position
+            n.vx = (n.vx - n.ox * 0.035) * 0.86;
+            n.vy = (n.vy - n.oy * 0.035) * 0.86;
+            n.ox += n.vx;
+            n.oy += n.vy;
+
+            const driftX = Math.sin(t * n.speed + n.phase) * 10;
+            const driftY = Math.cos(t * n.speed * 0.8 + n.phase) * 10;
+            const rot = (n.ox * 0.35) + Math.sin(t * 0.5 + n.phase) * 6;
+            n.el.style.transform = `translate3d(${(n.ox + driftX).toFixed(1)}px, ${(n.oy + driftY).toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg)`;
+          }
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+
+      const stage = document.getElementById("desktop-stage");
+      const overlay = document.getElementById("desktop-overlay");
+      const wpPills = document.querySelectorAll("#wallpaper-pills .pill");
+      const brightnessSlider = document.getElementById("brightness-slider");
+      const overlaySlider = document.getElementById("overlay-slider");
+
+      wpPills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          wpPills.forEach((p) => p.classList.remove("active"));
+          pill.classList.add("active");
+          stage.classList.remove("wp-obsidian", "wp-slate", "wp-grid", "wp-charcoal");
+          stage.classList.add(`wp-${pill.dataset.wp}`);
+        });
+      });
+
+      brightnessSlider.addEventListener("input", (e) => {
+        stage.style.filter = `brightness(${e.target.value / 100})`;
+      });
+
+      overlaySlider.addEventListener("input", (e) => {
+        overlay.style.background = `rgba(0, 0, 0, ${e.target.value / 100})`;
+      });
+
+      const clockTime = document.getElementById("demo-clock-time");
+      const clockDate = document.getElementById("demo-clock-date");
+      const updateClock = () => {
+        const now = new Date();
+        clockTime.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
+        clockDate.textContent = now.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" });
+      };
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      let topZ = 20;
+      document.querySelectorAll(".widget").forEach((widget) => {
+        const bar = widget.querySelector(".widget-bar");
+        bar.addEventListener("mousedown", (e) => {
+          e.preventDefault();
+          widget.style.zIndex = ++topZ;
+          const stageRect = stage.getBoundingClientRect();
+          const startX = e.clientX;
+          const startY = e.clientY;
+          const origLeft = widget.offsetLeft;
+          const origTop = widget.offsetTop;
+
+          const onMove = (ev) => {
+            const nextLeft = Math.max(8, Math.min(origLeft + (ev.clientX - startX), stageRect.width - widget.offsetWidth - 8));
+            const nextTop = Math.max(8, Math.min(origTop + (ev.clientY - startY), stageRect.height - widget.offsetHeight - 8));
+            widget.style.left = `${nextLeft}px`;
+            widget.style.top = `${nextTop}px`;
+          };
+
+          const onUp = () => {
+            window.removeEventListener("mousemove", onMove);
+            window.removeEventListener("mouseup", onUp);
+          };
+
+          window.addEventListener("mousemove", onMove);
+          window.addEventListener("mouseup", onUp);
+        });
+      });
+
+      const durations = { focus: 25 * 60, short: 5 * 60, long: 15 * 60 };
+      const phaseTitles = { focus: "FOCUS", short: "SHORT BREAK", long: "LONG BREAK" };
+      let phase = "focus";
+      let remaining = durations.focus;
+      let running = false;
+      let intervalId = null;
+      let sessions = 0;
+
+      const pomoDigits = document.getElementById("pomo-digits");
+      const pomoArc = document.getElementById("pomo-arc");
+      const pomoToggle = document.getElementById("pomo-toggle");
+      const pomoReset = document.getElementById("pomo-reset");
+      const pomoTitle = document.getElementById("pomo-phase-title");
+      const pomoCount = document.getElementById("pomo-count");
+      const circumference = 238.76;
+
+      const playChime = (freq = 660) => {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.25);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.26);
+        } catch (_) {}
+      };
+
+      const renderPomo = () => {
+        const mins = String(Math.floor(remaining / 60)).padStart(2, "0");
+        const secs = String(remaining % 60).padStart(2, "0");
+        pomoDigits.textContent = `${mins}:${secs}`;
+        const total = durations[phase];
+        const progress = (total - remaining) / total;
+        pomoArc.style.strokeDashoffset = String(circumference * (1 - progress));
+        pomoToggle.textContent = running ? "❚❚" : "▶";
+        pomoTitle.textContent = phaseTitles[phase];
+        pomoCount.textContent = `${sessions}/4`;
+      };
+
+      document.querySelectorAll(".pomo-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".pomo-pill").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          phase = btn.dataset.phase;
+          running = false;
+          clearInterval(intervalId);
+          remaining = durations[phase];
+          renderPomo();
+        });
+      });
+
+      pomoToggle.addEventListener("click", () => {
+        running = !running;
+        playChime(running ? 740 : 520);
+        if (running) {
+          intervalId = setInterval(() => {
+            if (remaining > 0) {
+              remaining -= 1;
+            } else {
+              running = false;
+              clearInterval(intervalId);
+              if (phase === "focus") sessions = (sessions + 1) % 5;
+              playChime(880);
+            }
+            renderPomo();
+          }, 1000);
+        } else {
+          clearInterval(intervalId);
+        }
+        renderPomo();
+      });
+
+      pomoReset.addEventListener("click", () => {
+        running = false;
+        clearInterval(intervalId);
+        remaining = durations[phase];
+        renderPomo();
+      });
+      renderPomo();
+
+      const tasks = [
+        { id: 1, title: "Design monochrome wallpaper", done: true },
+        { id: 2, title: "25m deep focus sprint", done: false },
+        { id: 3, title: "Review app usage", done: false }
+      ];
+      const todoList = document.getElementById("todo-list");
+      const todoForm = document.getElementById("todo-form");
+      const todoInput = document.getElementById("todo-input");
+      const todoPending = document.getElementById("todo-pending");
+
+      const renderTodos = () => {
+        todoList.innerHTML = "";
+        todoPending.textContent = String(tasks.filter((t) => !t.done).length);
+        tasks.forEach((task) => {
+          const li = document.createElement("li");
+          li.className = `todo-item ${task.done ? "done" : ""}`;
+          const label = document.createElement("label");
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = task.done;
+          cb.addEventListener("change", () => {
+            task.done = cb.checked;
+            renderTodos();
+          });
+          const span = document.createElement("span");
+          span.textContent = task.title;
+          label.append(cb, span);
+
+          const del = document.createElement("button");
+          del.className = "todo-del";
+          del.textContent = "✕";
+          del.addEventListener("click", () => {
+            const idx = tasks.findIndex((t) => t.id === task.id);
+            if (idx !== -1) tasks.splice(idx, 1);
+            renderTodos();
+          });
+
+          li.append(label, del);
+          todoList.appendChild(li);
+        });
+      };
+
+      todoForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = todoInput.value.trim();
+        if (!val) return;
+        tasks.unshift({ id: Date.now(), title: val, done: false });
+        todoInput.value = "";
+        renderTodos();
+      });
+      renderTodos();
+
+      const breathCircle = document.getElementById("breath-circle");
+      const breathLabel = document.getElementById("breath-label");
+      const breathToggle = document.getElementById("breath-toggle");
+      let breathTimer = null;
+      let breathStart = 0;
+
+      breathToggle.addEventListener("click", () => {
+        if (breathTimer) {
+          clearInterval(breathTimer);
+          breathTimer = null;
+          breathCircle.style.transform = "scale(1)";
+          breathLabel.textContent = "4·4·4·4";
+          breathToggle.textContent = "Start Break";
+          return;
+        }
+        breathStart = Date.now();
+        breathToggle.textContent = "Stop";
+        breathTimer = setInterval(() => {
+          const elapsed = ((Date.now() - breathStart) / 1000) % 16;
+          if (elapsed < 4) {
+            breathLabel.textContent = "Inhale";
+            breathCircle.style.transform = `scale(${0.75 + 0.65 * (elapsed / 4)})`;
+          } else if (elapsed < 8) {
+            breathLabel.textContent = "Hold";
+            breathCircle.style.transform = "scale(1.4)";
+          } else if (elapsed < 12) {
+            breathLabel.textContent = "Exhale";
+            breathCircle.style.transform = `scale(${1.4 - 0.65 * ((elapsed - 8) / 4)})`;
+          } else {
+            breathLabel.textContent = "Hold";
+            breathCircle.style.transform = "scale(0.75)";
+          }
+        }, 100);
+      });
+    })();
+  </script>
+</body>
+</html>
