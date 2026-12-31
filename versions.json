@@ -1,0 +1,24 @@
+{
+  "releaseDate": "2026-12-31",
+  "platforms": {
+    "macos": {
+      "version": "1.1.0",
+      "file": "downloads/bwallpaper-macos.dmg",
+      "requirements": "macOS 14+",
+      "notes": "Real-time IOKit battery/power sync, 1s live App Usage and Countdown widgets."
+    },
+    "android": {
+      "version": "1.1.0",
+      "file": "downloads/bwallpaper-android.apk",
+      "requirements": "Android 8.0+ (API 26+)",
+      "notes": "System-synced Home Screen widgets (battery, charging, power save, usage, countdown) and live in-app sync."
+    },
+    "chrome-extension": {
+      "version": "1.0.0",
+      "folder": "chrome-extension/",
+      "file": "downloads/bwallpaper-chrome-extension.zip",
+      "requirements": "Chrome / Chromium (Manifest V3)",
+      "notes": "Minimal monochrome New Tab with all 9 dynamic real-time widgets and custom wallpaper."
+    }
+  }
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Tab — bwallpaper</title>
+  <link rel="stylesheet" href="newtab.css" />
+</head>
+<body>
+  <!-- Dynamic Wallpaper Layer -->
+  <div id="wallpaper-layer" class="wallpaper-layer"></div>
+  <div id="wallpaper-dim" class="wallpaper-dim"></div>
+
+  <!-- Draggable Widgets Canvas -->
+  <main id="canvas" class="canvas"></main>
+
+  <!-- Floating Bottom-Right Control Bar -->
+  <div class="toolbar">
+    <button id="btn-customize" class="pill-btn" title="Customize Widgets & Wallpaper">
+      <span class="dot"></span>
+      <span>Customize</span>
+    </button>
+  </div>
+
+  <!-- Slide-Over Settings Drawer -->
+  <aside id="drawer" class="drawer hidden" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-title">bwallpaper</div>
+        <div class="drawer-subtitle">Minimal Focus New Tab</div>
+      </div>
+      <button id="btn-close-drawer" class="icon-btn" title="Close">✕</button>
+    </div>
+
+    <div class="drawer-section">
+      <div class="section-label">WALLPAPER</div>
+      <div class="preset-grid" id="wallpaper-presets">
+        <button class="preset-chip" data-preset="void">Void</button>
+        <button class="preset-chip" data-preset="ring">Focus Ring</button>
+        <button class="preset-chip" data-preset="grid">Carbon Grid</button>
+        <button class="preset-chip" data-preset="horizon">Horizon</button>
+      </div>
+      <div class="row-control">
+        <label class="control-label" for="wallpaper-upload">Custom Image</label>
+        <div class="row-actions">
+          <input id="wallpaper-upload" type="file" accept="image/*" hidden />
+          <button id="btn-upload-wallpaper" class="small-btn">Upload</button>
+          <button id="btn-clear-wallpaper" class="small-btn">Clear</button>
+        </div>
+      </div>
+      <div class="row-control">
+        <label class="control-label" for="slider-dim">Dim</label>
+        <input id="slider-dim" type="range" min="0" max="85" value="35" />
+      </div>
+      <div class="row-control">
+        <label class="control-label" for="slider-blur">Blur</label>
+        <input id="slider-blur" type="range" min="0" max="24" value="0" />
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <div class="section-label">WIDGETS</div>
+      <div id="widget-toggles" class="toggle-list"></div>
+    </div>
+
+    <div class="drawer-section">
+      <div class="section-label">PREFERENCES</div>
+      <label class="toggle-row">
+        <span>24-Hour Clock</span>
+        <input id="toggle-24h" type="checkbox" checked />
+      </label>
+      <label class="toggle-row">
+        <span>Pomodoro Sound</span>
+        <input id="toggle-sound" type="checkbox" checked />
+      </label>
+      <div class="row-control" style="margin-top: 10px;">
+        <button id="btn-reset-layout" class="small-btn full-width">Reset Widget Positions</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="newtab.js"></script>
+</body>
+</html>
