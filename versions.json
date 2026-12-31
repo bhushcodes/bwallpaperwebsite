@@ -15,8 +15,8 @@
     },
     "chrome-extension": {
       "version": "1.0.0",
-      "folder": "chrome-extension/",
-      "file": "downloads/bwallpaper-chrome-extension.zip",
+      "repo": "https://github.com/bhushcodes/bwallpapertab",
+      "file": "https://github.com/bhushcodes/bwallpapertab/releases/latest/download/bwallpapertab.zip",
       "requirements": "Chrome / Chromium (Manifest V3)",
       "notes": "Minimal monochrome New Tab with all 9 dynamic real-time widgets and custom wallpaper."
     }
